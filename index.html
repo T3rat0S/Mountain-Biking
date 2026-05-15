@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Mountain Biking Group</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0c0c0c;
+    color:white;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:999;
+    backdrop-filter:blur(14px);
+    background:rgba(0,0,0,0.55);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 40px;
+}
+
+.logo{
+    font-size:32px;
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.nav-links{
+    display:flex;
+    gap:16px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    padding:12px 22px;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:50px;
+    transition:0.35s;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+.nav-links a:hover{
+    background:white;
+    color:black;
+    transform:translateY(-3px);
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    min-height:100vh;
+    padding:130px 8%;
+    position:relative;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.hero-grid{
+    position:relative;
+    width:100%;
+    max-width:1400px;
+    height:760px;
+}
+
+/* Background image */
+
+.bg-image{
+    position:absolute;
+    width:70%;
+    height:85%;
+    object-fit:cover;
+    border-radius:30px;
+    left:0;
+    top:40px;
+    opacity:0.55;
+    transform:rotate(-4deg);
+    transition:0.6s;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* Paper image */
+
+.paper-image{
+    position:absolute;
+    width:48%;
+    right:12%;
+    top:120px;
+    transform:rotate(6deg);
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.45);
+    transition:0.6s;
+}
+
+/* Bike image */
+
+.bike-image{
+    position:absolute;
+    width:38%;
+    right:0;
+    bottom:0;
+    z-index:4;
+    transition:0.6s;
+    filter:drop-shadow(0 25px 30px rgba(0,0,0,0.6));
+}
+
+.hero-grid:hover .bike-image{
+    transform:translateY(-20px) scale(1.03);
+}
+
+.hero-grid:hover .paper-image{
+    transform:rotate(3deg) translateY(-10px);
+}
+
+.hero-grid:hover .bg-image{
+    transform:rotate(-6deg) scale(1.02);
+}
+
+.hero-text{
+    position:absolute;
+    z-index:5;
+    left:8%;
+    top:24%;
+    max-width:540px;
+}
+
+.hero-text h1{
+    font-size:88px;
+    line-height:0.95;
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    margin-bottom:24px;
+}
+
+.hero-text p{
+    font-size:18px;
+    line-height:1.8;
+    color:#d7d7d7;
+    margin-bottom:35px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:16px 34px;
+    border-radius:60px;
+    background:white;
+    color:black;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.hero-btn:hover{
+    transform:scale(1.08);
+}
+
+/* =========================
+   POSTERS SECTION
+========================= */
+
+.section-title{
+    font-size:58px;
+    margin-bottom:60px;
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+}
+
+.poster-wrapper{
+    display:flex;
+    gap:40px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.poster{
+    width:420px;
+    height:650px;
+    overflow:hidden;
+    border-radius:30px;
+    position:relative;
+    cursor:pointer;
+    transition:0.45s;
+    box-shadow:0 20px 45px rgba(0,0,0,0.45);
+}
+
+.poster img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.poster:hover{
+    transform:translateY(-12px);
+}
+
+.poster:hover img{
+    transform:scale(1.08);
+}
+
+.poster-text{
+    position:absolute;
+    bottom:0;
+    padding:35px;
+    background:linear-gradient(to top, rgba(0,0,0,0.92), transparent);
+}
+
+.poster-text h3{
+    font-size:34px;
+    font-family:'Oswald',sans-serif;
+}
+
+.poster-text p{
+    margin-top:10px;
+    color:#d5d5d5;
+    line-height:1.6;
+}
+
+/* =========================
+   RIDER SECTION
+========================= */
+
+.rider-section{
+    display:flex;
+    align-items:center;
+    gap:70px;
+    flex-wrap:wrap;
+}
+
+.rider-image{
+    flex:1;
+    min-width:320px;
+    position:relative;
+}
+
+.rider-image img{
+    width:100%;
+    border-radius:32px;
+    transition:0.5s;
+    box-shadow:0 20px 50px rgba(0,0,0,0.55);
+}
+
+.rider-image:hover img{
+    transform:scale(1.03);
+}
+
+.floating-text{
+    position:absolute;
+    bottom:30px;
+    left:30px;
+    background:rgba(0,0,0,0.75);
+    padding:18px 24px;
+    border-radius:18px;
+    backdrop-filter:blur(10px);
+}
+
+.floating-text h3{
+    font-size:28px;
+    font-family:'Oswald',sans-serif;
+}
+
+.rider-content{
+    flex:1;
+    min-width:320px;
+}
+
+.rider-content h2{
+    font-size:72px;
+    line-height:0.95;
+    margin-bottom:28px;
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+}
+
+.rider-content p{
+    color:#d3d3d3;
+    line-height:1.9;
+    font-size:17px;
+    margin-bottom:24px;
+}
+
+/* =========================
+   INFO SECTION
+========================= */
+
+.info-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+}
+
+.card{
+    padding:40px;
+    background:#151515;
+    border-radius:28px;
+    transition:0.45s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    background:#1b1b1b;
+}
+
+.card h3{
+    font-size:28px;
+    margin-bottom:16px;
+    font-family:'Oswald',sans-serif;
+}
+
+.card p{
+    color:#cfcfcf;
+    line-height:1.8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:60px 8%;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer h2{
+    font-size:42px;
+    font-family:'Oswald',sans-serif;
+    margin-bottom:16px;
+}
+
+footer p{
+    color:#bdbdbd;
+}
+
+/* =========================
+   SCROLL ANIMATION
+========================= */
+
+.hidden{
+    opacity:0;
+    transform:translateY(60px);
+    transition:all 1s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+.hero-text h1{
+    font-size:56px;
+}
+
+.section-title{
+    font-size:42px;
+}
+
+.rider-content h2{
+    font-size:52px;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+Mountain Biking Group
+</div>
+
+<div class="nav-links">
+<a href="#">Register</a>
+<a href="#">Login</a>
+<a href="#">About Us</a>
+</div>
+
+</div>
+
+</header>
+
+<!-- =========================
+     SECTION 1 HERO
+========================= -->
+
+<section class="hero">
+
+<div class="hero-grid hidden">
+
+<img class="bg-image" src="back4.png">
+
+<img class="paper-image" src="back.png">
+
+<img class="bike-image" src="bike.png">
+
+<div class="hero-text">
+
+<h1>
+Mountain<br>
+Biking
+</h1>
+
+<p>
+Extreme speed, rough mountain terrain, adrenaline and complete freedom.
+Ride through wild landscapes and discover the spirit of professional
+mountain racing with our elite biking group.
+</p>
+
+<a href="#" class="hero-btn">
+Explore Team
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     SECTION 2 POSTERS
+========================= -->
+
+<section>
+
+<h2 class="section-title hidden">
+Race Posters
+</h2>
+
+<div class="poster-wrapper">
+
+<div class="poster hidden">
+
+<img src="intro.jpg">
+
+<div class="poster-text">
+<h3>Downhill Storm</h3>
+<p>
+One of the most intense downhill competitions of the season.
+</p>
+</div>
+
+</div>
+
+<div class="poster hidden">
+
+<img src="bg.jpg">
+
+<div class="poster-text">
+<h3>Wild Mountain Ride</h3>
+<p>
+Professional riders compete on dangerous mountain trails.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     SECTION 3 RIDER
+========================= -->
+
+<section>
+
+<div class="rider-section">
+
+<div class="rider-image hidden">
+
+<img src="leonard.jpg">
+
+<div class="floating-text">
+<h3>Lonard Stuart</h3>
+<p>winner of 4 consecutive races</p>
+</div>
+
+</div>
+
+<div class="rider-content hidden">
+
+<h2>
+Leonard<br>
+Stuart
+</h2>
+
+<p>
+Leonard Stuart is one of the most fearless mountain bike racers
+in modern downhill sports. Known for his aggressive riding style,
+precision cornering and unmatched endurance, he became a legend
+after winning four consecutive championship races across Europe.
+</p>
+
+<p>
+His riding philosophy is simple — speed, control and complete trust
+in the bike. Leonard inspires a new generation of riders through
+his dedication, discipline and passion for extreme mountain biking.
+</p>
+
+<p>
+Mountain biking combines technical skill, athletic endurance and
+mental focus. Riders face difficult terrain, dangerous descents
+and unpredictable conditions while maintaining incredible speed.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     SECTION 4 INFO
+========================= -->
+
+<section>
+
+<h2 class="section-title hidden">
+Why Riders Love This Sport
+</h2>
+
+<div class="info-cards">
+
+<div class="card hidden">
+<h3>Adrenaline</h3>
+<p>
+Every race delivers high speed action, steep mountain trails
+and extreme excitement.
+</p>
+</div>
+
+<div class="card hidden">
+<h3>Freedom</h3>
+<p>
+Mountain biking gives riders complete freedom through nature
+and wild landscapes.
+</p>
+</div>
+
+<div class="card hidden">
+<h3>Technique</h3>
+<p>
+Professional riders master balance, braking and precision
+movement on difficult terrain.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     SECTION 5 FOOTER
+========================= -->
+
+<footer class="hidden">
+
+<h2>
+Mountain Biking Group
+</h2>
+
+<p>
+Ride beyond limits • Professional Downhill Team • Extreme Racing Culture
+</p>
+
+</footer>
+
+<script>
+
+/* =========================
+   SCROLL ANIMATION
+========================= */
+
+const hiddenElements = document.querySelectorAll('.hidden');
+
+const observer = new IntersectionObserver((entries) => {
+
+entries.forEach((entry) => {
+
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+
+});
+
+});
+
+hiddenElements.forEach((el) => observer.observe(el));
+
+/* =========================
+   PARALLAX EFFECT
+========================= */
+
+document.addEventListener('mousemove', (e)=>{
+
+const x = e.clientX / window.innerWidth;
+const y = e.clientY / window.innerHeight;
+
+document.querySelector('.bike-image').style.transform =
+`translate(${x * 25}px, ${y * 25}px)`;
+
+document.querySelector('.paper-image').style.transform =
+`rotate(6deg) translate(${x * 15}px, ${y * 15}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
